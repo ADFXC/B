@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"/>      
+    <title>بيع حسابات Free Fire 👑 ABDO GM 👑</title>
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>      
+      /* =========== متغيرات وتنسيقات عامة =========== */      
+      :root{      
+        --bg:#071018;      
+        --panel:#0e1b26;      
+        --muted:#97a6b3;      
+        --accent:#d4af37; /* ذهبي */      
+        --accent-2:#f5d58a;      
+        --glass: rgba(255,255,255,0.04);      
+        --radius:6px; /* أزرار مربّعة بزوايا خفيفة */      
+        --card-shadow: 0 12px 36px rgba(2,12,20,0.65);      
+      }      
+      body.light-mode{      
+        --bg:#f5f7fa; --panel:#ffffff; --muted:#52606d; --accent:#d9822b; --accent-2:#0577a6;      
+      }  
+      * {box-sizing:border-box}    
+      html,body{height:100%; -webkit-text-size-adjust:100%}    
+      body{    
+        margin:0;
+        font-family:'Cairo',sans-serif;
+        background:linear-gradient(180deg,var(--bg),#06101a 80%);
+        color:#e8f1f5;    
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden; /* منع الانزلاق الأفقي */    
+        touch-action: pan-y; /* يفضّل فقط التمرير العمودي */    
+      }  
+
+      /* ===== header ===== */  
+      header{
+        max-width:1200px;
+        margin:18px auto;
+        padding:18px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px
+      }  
+      .brand{
+        display:flex;
+        align-items:center;
+        gap:12px
+      }  
+      .logo{
+        width:56px;
+        height:56px;
+        border-radius:12px;
+        background:linear-gradient(135deg,var(--accent),#ff9f1c);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:900;
+        color:#071018
+      }  
+      .title{
+        font-size:18px;
+        font-weight:800;
+        color:var(--accent)
+      }  
+      .subtitle{
+        font-size:14px;
+        color:var(--muted);
+        margin-top:4px;
+        text-align: center;
+      }  
+      .header-actions{
+        display:flex;
+        align-items:center;
+        gap:10px
+      }  
+      .control-btn{
+        background:transparent;
+        border:1px solid rgba(255,255,255,0.06);
+        padding:8px 12px;
+        border-radius:var(--radius);
+        color:var(--muted);
+        cursor:pointer
+      }
+      .control-btn:hover{
+        transform:translateY(-2px)
+      }
+
+      .drawer-open-btn{
+        background:linear-gradient(90deg,var(--accent),#ffb347);
+        color:#071018;
+        border:0;
+        padding:10px 14px;
+        border-radius:var(--radius);
+        font-weight:700;
+        cursor:pointer
+      }
+
+      /* ===== المحتوى ===== */
+      main.wrap{
+        max-width:1200px;
+        margin:10px auto;
+        padding:12px;
+        display:flex;
+        flex-direction:column;
+        gap:14px
+      }
+      .grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:18px
+      }
+      @media (max-width:1100px){
+        .grid{
+          grid-template-columns:repeat(2,1fr)
+        }
+      }
+      @media (max-width:700px){
+        .grid{
+          grid-template-columns:1fr
+        }
+      }
+
+      /* ===== بطاقة الحساب ===== */
+      .card{
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:var(--card-shadow);
+        border:1px solid rgba(255,255,255,0.03);
+        display:flex;
+        flex-direction:column;
+        min-height:380px;
+        position:relative
+      }
+      .thumb{
+        height:230px;
+        background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.12));
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-bottom:1px solid rgba(255,255,255,0.02);
+        position:relative
+      }
+      .thumb img{
+        width:100%;
+        height:100%;
+        object-fit:contain;
+        object-position:center;
+        padding:14px;
+        display:block;
+        -webkit-user-drag:none;
+        user-select:none;
+        pointer-events:auto
+      }
+      /* overlay لحماية الصورة من حفظ/سحب */
+      .img-protect{
+        position:absolute;
+        inset:0;
+        background:transparent;
+        z-index:5;
+        touch-action:none
+      }
+      .ribbon{
+        position:absolute;
+        left:14px;
+        top:14px;
+        background:linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0.25));
+        padding:8px 10px;
+        border-radius:10px;
+        font-size:13px;
+        color:var(--muted);
+        backdrop-filter: blur(6px);
+        border:1px solid rgba(255,255,255,0.02)
+      }
+
+      .card-body{
+        padding:16px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        flex:1
+      }
+      .meta{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px
+      }
+      .uid{
+        font-size:13px;
+        color:var(--muted);
+        background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+        padding:8px 12px;
+        border-radius:10px;
+        border:1px solid rgba(255,255,255,0.02)
+      }
+      .price-block{
+        display:flex;
+        flex-direction:column;
+        align-items:flex-end;
+        gap:2px;
+        text-align:right
+      }
+      .price-egp{
+        font-weight:900;
+        font-size:18px;
+        color:var(--accent)
+      }
+      .price-usd{
+        font-size:13px;
+        color:var(--muted)
+      }
+
+      .desc{
+        background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+        padding:10px;
+        border-radius:10px;
+        color:var(--muted);
+        font-size:14px;
+        line-height:1.5;
+        max-height:80px;
+        overflow:hidden
+      }
+
+      .badges{
+        display:flex;
+        gap:8px;
+        align-items:center
+      }
+      .status-badge{
+        padding:6px 10px;
+        border-radius:999px;
+        font-weight:700;
+        font-size:12px;
+        background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+        border:1px solid rgba(255,255,255,0.02);
+        color:var(--muted)
+      }
+
+      /* أزرار أسفل البطاقة */
+      .actions{
+        display:flex;
+        gap:8px;
+        margin-top:auto
+      }
+      .btn-primary{
+        flex:1;
+        background:linear-gradient(90deg,var(--accent),#ffb347);
+        color:#071018;
+        border:0;
+        padding:12px;
+        border-radius:var(--radius);
+        font-weight:800;
+        cursor:pointer
+      }
+      .btn-ghost{
+        flex:1;
+        background:transparent;
+        border:1px solid rgba(255,255,255,0.06);
+        padding:12px;
+        border-radius:var(--radius);
+        color:var(--muted);
+        cursor:pointer
+      }
+      .icon-btn{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        padding:8px 10px;
+        border-radius:var(--radius);
+        border:1px solid rgba(255,255,255,0.04);
+        background:transparent;
+        color:var(--muted);
+        cursor:pointer
+      }
+
+      /* تفاصيل موسعة داخل البطاقة */
+      .details{
+        overflow:hidden;
+        max-height:0;
+        transition:max-height .36s;
+        padding:0 12px;
+        background:linear-gradient(180deg, rgba(0,0,0,0.03), transparent);
+        border-top:1px dashed rgba(255,255,255,0.02);
+        margin-top:10px;
+        border-radius:8px
+      }
+      .details.open{
+        padding:12px;
+        max-height:360px
+      }
+
+      .pay-list{
+        font-size:13px;
+        color:var(--muted);
+        line-height:1.6
+      }
+      .mediator{
+        margin-top:8px;
+        padding:10px;
+        border-radius:8px;
+        background:rgba(255,255,255,0.01);
+        border:1px solid rgba(255,255,255,0.02);
+        color:var(--muted)
+      }
+      .mediator a{
+        color:var(--accent-2);
+        text-decoration:none;
+        word-break:break-all
+      }
+
+      .rating{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        font-size:13px;
+        color:var(--muted)
+      }
+
+      /* toast */
+      .toast{
+        position:fixed;
+        left:18px;
+        bottom:18px;
+        background:#08141a;
+        color:#eaf6ff;
+        padding:12px 14px;
+        border-radius:12px;
+        box-shadow:0 12px 40px rgba(2,12,20,0.6);
+        display:none;
+        z-index:9999
+      }
+      body.light-mode .toast{
+        background:#fff;
+        color:#071018;
+        border:1px solid rgba(0,0,0,0.06)
+      }
+
+      /* drawer (اللوح الجانبي) */
+      .drawer{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:70vw;
+        height:100%;
+        background:linear-gradient(180deg,var(--panel), rgba(0,0,0,0.02));
+        box-shadow:-20px 0 60px rgba(2,12,20,0.6);
+        padding:20px;
+        transition:right .32s ease-in-out;
+        z-index:2000;
+        backdrop-filter: blur(6px);
+        display:flex;
+        flex-direction:column;
+      }
+      .drawer.open{
+        right:0
+      }
+      .drawer h3{
+        margin:0;
+        color:var(--accent);
+        font-size:16px
+      }
+      .drawer .section{
+        margin-top:16px
+      }
+      .drawer .row{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+        margin-top:8px
+      }
+      .drawer .small{
+        font-size:13px;
+        color:var(--muted)
+      }
+      .drawer .close-btn{
+        align-self:flex-start;
+        margin-bottom:8px
+      }
+
+      /* overlay */
+      .overlay{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,0.35);
+        z-index:1500;
+        display:none
+      }
+      .overlay.show{
+        display:block
+      }
+
+      footer{
+        max-width:1200px;
+        margin:12px auto;
+        padding:8px;
+        text-align:center;
+        color:var(--muted)
+      }
+
+      /* animation for loader */
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+
+      /* ===== نمط نموذج الحجز ===== */
+      .booking-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 3000;
+        padding: 20px;
+      }
+      
+      .booking-modal.open {
+        display: flex;
+      }
+      
+      .booking-content {
+        background: linear-gradient(180deg, var(--panel), #0a1520);
+        border-radius: 16px;
+        padding: 24px;
+        width: 100%;
+        max-width: 500px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      }
+      
+      .booking-header {
+        text-align: center;
+        margin-bottom: 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 16px;
+      }
+      
+      .booking-header h2 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 22px;
+      }
+      
+      .booking-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .form-group label {
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      
+      .account-number {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 16px;
+        color: var(--accent);
+        font-weight: 700;
+        text-align: center;
+      }
+      
+      .payment-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .payment-category {
+        margin-bottom: 8px;
+      }
+      
+      .payment-category h4 {
+        margin: 0 0 10px 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      
+      .payment-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      
+      .payment-option:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      
+      .payment-option.selected {
+        background: rgba(212, 175, 55, 0.1);
+        border-color: var(--accent);
+      }
+      
+      .payment-option input {
+        display: none;
+      }
+      
+      .payment-option .radio-custom {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .payment-option.selected .radio-custom {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+      
+      .payment-option.selected .radio-custom::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #071018;
+      }
+      
+      .payment-option .payment-text {
+        flex: 1;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      
+      .payment-option.selected .payment-text {
+        color: var(--accent-2);
+        font-weight: 600;
+      }
+      
+      .submit-booking {
+        background: linear-gradient(90deg, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: all 0.3s;
+      }
+      
+      .submit-booking:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+      }
+      
+      .close-booking {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: var(--muted);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+      }
+    </style>
+</head>
+
+<body>      
+  <header>      
+    <div class="brand">      
+      <div class="logo">FF</div>      
+      <div>      
+        <div class="title">بيع حسابات Free Fire</div>      
+        <div class="subtitle">👑 ABDO GM 👑</div>      
+      </div>      
+    </div>
+    <div class="header-actions">      
+      <button id="openDrawer" class="drawer-open-btn">☰ القائمة</button>      
+    </div>
+  </header>  
+
+  <main class="wrap">      
+    <div id="status"></div>      
+    <div class="grid" id="grid"></div>      
+    <footer>© كل الحقوق محفوظة — تصميم واجهة احترافية لعرض حسابات FreeFire</footer>      
+  </main>  
+
+  <!-- Drawer & overlay -->  
+  <div id="overlay" class="overlay" aria-hidden="true"></div>      
+  <aside id="drawer" class="drawer" aria-hidden="true">      
+    <button id="closeDrawer" class="control-btn close-btn">✕ إغلاق</button>      
+    <h3>خدمة العملاء</h3>      
+    <div class="section">      
+      <div class="row">      
+        <div class="small">تواصل معنا عبر تيليجرام</div>      
+        <div><a id="csLink" class="control-btn" href="http://t.me/ABDO_SALAH_OFC" target="_blank" rel="noreferrer">تواصل</a></div>      
+      </div>      
+    </div>
+    <h3 style="margin-top:18px">قناتنا</h3>      
+    <div class="section">      
+      <div class="row">      
+        <div class="small">تابع آخر العروض</div>      
+        <div><a id="channelLink" class="control-btn" href="https://t.me/ABDO_GM_SHOP" target="_blank" rel="noreferrer">قناتنا</a></div>      
+      </div>      
+    </div>
+  </aside>  
+
+  <!-- نموذج الحجز -->
+  <div id="bookingModal" class="booking-modal">
+    <div class="booking-content">
+      <button id="closeBooking" class="close-booking">✕</button>
+      <div class="booking-header">
+        <h2>احجز الآن</h2>
+      </div>
+      <div class="booking-form">
+        <div class="form-group">
+          <label>الحساب المطلوب</label>
+          <div class="account-number" id="selectedAccountNumber">77</div>
+        </div>
+        
+        <div class="form-group">
+          <label>وسيلة الدفع</label>
+          <div class="payment-options">
+            <div class="payment-category">
+              <h4>داخل مصر 🇪🇬</h4>
+              <div class="payment-option" data-payment="فودافون كاش">
+                <div class="radio-custom"></div>
+                <div class="payment-text">🔴 فودافون كاش</div>
+              </div>
+              <div class="payment-option" data-payment="إنستا باي">
+                <div class="radio-custom"></div>
+                <div class="payment-text">🔵 إنستا باي</div>
+              </div>
+            </div>
+            
+            <div class="payment-category">
+              <h4>حول العالم 🌍</h4>
+              <div class="payment-option" data-payment="بينانس ₿">
+                <div class="radio-custom"></div>
+                <div class="payment-text">₿ بينانس</div>
+              </div>
+              <div class="payment-option" data-payment="تحويل بنكي">
+                <div class="radio-custom"></div>
+                <div class="payment-text">🏦 تحويل بنكي</div>
+              </div>
+              <div class="payment-option" data-payment="باي بال">
+                <div class="radio-custom"></div>
+                <div class="payment-text">💳 باي بال</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button id="submitBooking" class="submit-booking">🟥 ارسال طلب الحجز 🟥</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script>      
+    const ACCOUNTS_JSON = 'https://raw.githubusercontent.com/ADFXC/freefirez-store/main/data.json'; // رابط RAW المباشر      
+    let accountsData = [];  
+
+    /* عناصر DOM */    
+    const grid = document.getElementById('grid');    
+    const status = document.getElementById('status');    
+    const toast = document.getElementById('toast');    
+    const drawer = document.getElementById('drawer');    
+    const overlay = document.getElementById('overlay');    
+    const openDrawerBtn = document.getElementById('openDrawer');    
+    const closeDrawerBtn = document.getElementById('closeDrawer');    
+    const bookingModal = document.getElementById('bookingModal');
+    const closeBooking = document.getElementById('closeBooking');
+    const selectedAccountNumber = document.getElementById('selectedAccountNumber');
+    const submitBooking = document.getElementById('submitBooking');
+    const paymentOptions = document.querySelectorAll('.payment-option');
+
+    let selectedAccountId = '';
+    let selectedPaymentMethod = '';
+
+    function showToast(text, timeout=2500){
+      toast.textContent = text; 
+      toast.style.display='block';
+      setTimeout(()=>toast.style.display='none', timeout);
+    }
+
+    /* منع الحفظ واللمس الطويل على الصور */
+    document.addEventListener('contextmenu', function(e){
+      if(e.target.tagName === 'IMG') e.preventDefault();
+    }, {passive:false});
+
+    /* Loader */
+    function showLoader(){
+      status.innerHTML = `<div class="loader" style="display:flex;align-items:center;justify-content:center;padding:36px 0"><div class="dots"><span style="display:inline-block;width:10px;height:10px;margin:0 6px;background:var(--accent-2);border-radius:50%;animation:bounce 1s infinite"></span><span style="display:inline-block;width:10px;height:10px;margin:0 6px;background:var(--accent-2);border-radius:50%;animation:bounce 1s infinite .12s"></span><span style="display:inline-block;width:10px;height:10px;margin:0 6px;background:var(--accent-2);border-radius:50%;animation:bounce 1s infinite .24s"></span></div></div>`;
+    }
+
+    function showEmpty(){
+      status.innerHTML = `<div class="empty" style="padding:36px;border-radius:12px;text-align:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)"><h3 style="margin:0;color:var(--muted)">لا توجد حسابات</h3><p style="margin:8px 0 0;color:var(--muted)">سيظهر هنا الحساب بعد إضافته بواسطة البوت.</p></div>`;
+      grid.innerHTML='';
+    }
+
+    /* تحميل الحسابات من JSON */
+    async function fetchAccounts(){
+      try{
+        showLoader();
+        const res = await fetch(ACCOUNTS_JSON + '?t=' + Date.now(), {cache: 'no-store'});
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if(!Array.isArray(data.accounts)) throw new Error('JSON غير صالح');
+
+        accountsData = data.accounts.slice().reverse();
+        renderAccounts();
+
+      }catch(err){
+        console.error(err);
+        status.innerHTML = `<div class="empty"><h3>فشل في تحميل الحسابات</h3><p class="small">${err.message}</p></div>`;
+        grid.innerHTML='';
+      }
+    }
+
+    /* إنشاء زر مشاركة */
+    function shareAccount(uid){
+      const url = location.href.split('#')[0] + '#account-' + uid;
+      if(navigator.share){
+        navigator.share({title:'حساب FreeFire #' + uid, text:'شوف الحساب: #' + uid, url}).catch(()=>{});
+      } else {
+        navigator.clipboard?.writeText(url).then(()=> showToast('رابط الحساب نُسخ')).catch(()=> showToast('انسخ الرابط يدويا: ' + url));
+      }
+    }
+
+    /* الإبلاغ عن مشكلة */
+    function reportAccount(uid){
+      window.open('http://t.me/ABDO_SALAH_OFC', '_blank');
+      showToast('تم تحويلك لخدمة العملاء');
+    }
+
+    /* sanitizers */
+    function formatNumber(n){ if(n===undefined||n===null) return '—'; return Number(n).toLocaleString('en-US'); }
+    function escapeHtml(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function copyToClipboard(text){ navigator.clipboard?.writeText(text).catch(()=>{}); }
+
+    /* فتح نموذج الحجز */
+    function openBookingModal(accountId) {
+      selectedAccountId = accountId;
+      selectedAccountNumber.textContent = accountId;
+      selectedPaymentMethod = '';
+      
+      // إعادة تعيين خيارات الدفع
+      paymentOptions.forEach(option => {
+        option.classList.remove('selected');
+      });
+      
+      bookingModal.classList.add('open');
+    }
+
+    /* إرسال طلب الحجز */
+    function submitBookingRequest() {
+      if (!selectedPaymentMethod) {
+        showToast('يرجى اختيار وسيلة الدفع');
+        return;
+      }
+      
+      const message = `📌 طلب شراء حساب جديد
+
+🔢 رقم الحساب المطلوب: ${selectedAccountId}
+💳 وسيلة الدفع المختارة: ${selectedPaymentMethod}`;
+
+      const telegramUrl = `https://t.me/ABDO_SALAH_OFC?text=${encodeURIComponent(message)}`;
+      window.open(telegramUrl, '_blank');
+      bookingModal.classList.remove('open');
+      showToast('تم فتح تيليجرام لإرسال طلب الحجز');
+    }
+
+    /* إنشاء بطاقة حساب */
+    function createCard(acc, index){
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.id = 'account-' + (acc.uid || acc.id || index);
+
+      const imgUrl = acc.image || '';
+      const priceEg = formatNumber(acc.price_egp);
+      const priceUsd = formatNumber(acc.price_usd);
+      const statusText = acc.status || 'متاح';
+      const uid = acc.uid || acc.id || '';
+      const desc = escapeHtml(acc.description || '— لا يوجد وصف —');
+      
+      // إجبار اسم الوسيط وقناة الإثباتات على القيم المطلوبة
+      const mediatorName = "ABDO GM";
+      const mediatorProof = "http://t.me/ABDO_GM_TRUST";
+      const rating = 5;
+
+      el.innerHTML = `
+        <div class="thumb">    
+          <img src="${escapeHtml(imgUrl)}" loading="lazy" onerror="this.src='https://via.placeholder.com/800x450?text=No+Image'">    
+          <div class="img-protect" oncontextmenu="return false" ondragstart="return false"></div>    
+          <div class="ribbon status-badge">${escapeHtml(statusText)}</div>    
+        </div>  
+        <div class="card-body">      
+          <div class="meta">      
+            <div class="uid">#${escapeHtml(uid)}</div>      
+            <div class="price-block">      
+              <div class="price-egp">${priceEg} جنيه</div>      
+              <div class="price-usd">${priceUsd} $</div>      
+            </div>      
+          </div>      
+          <div class="desc">${desc}</div>      
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px">      
+            <div class="badges">      
+              <div class="rating">الوسيط: ${mediatorName} <span style="margin-inline-start:6px"> ${'★'.repeat(Math.round(Math.max(0,Math.min(5,rating))))}</span></div>      
+            </div>      
+            <div style="display:flex;gap:8px;align-items:center">      
+              <button class="icon-btn share-btn" title="مشاركة الحساب">مشاركة</button>      
+              <button class="icon-btn report-btn" title="الإبلاغ عن مشكلة">إبلاغ</button>      
+            </div>      
+          </div>      
+          <div class="actions" style="margin-top:10px">      
+            <button class="btn-ghost details-btn">تفاصيل</button>      
+            <button class="btn-primary buy-btn">احجز الآن</button>      
+          </div>      
+          <div class="details">      
+            <p style="margin:0 0 8px;color:var(--muted)">${desc}</p>    
+            <div class="mediator">      
+              <div style="display:flex;align-items:center;justify-content:space-between">      
+                <div>      
+                  <strong>الوسيط:</strong> <span>${mediatorName}</span>      
+                  <div style="font-size:13px;color:var(--muted);margin-top:6px">      
+                    <strong>دليل الثقة:</strong>      
+                    <a href="${mediatorProof}" target="_blank" rel="noreferrer">اضغط هنا</a>
+                  </div>      
+                  <div style="margin-top:8px;font-size:13px;color:var(--muted)">&nbsp;💬 "وبإذن الله دايمًا قد الثقة 🤲🏻"</div>      
+                </div>      
+              </div>        
+              <div style="margin-top:12px" class="pay-list">      
+                <strong>طرق الدفع:</strong><br>      
+                داخل مصر 🇪🇬 :<br> • فودافون كاش – إنستا باي  ✅<br><br>      
+                • حول العالم 🌍 : <br> • بينانس ₿ - تحويل بنكي – باي بال ✅      
+              </div>      
+            </div>    
+          </div>      
+        </div>  
+      `;  
+
+      // الأحداث
+      el.querySelector('.details-btn').addEventListener('click', ()=>{
+        const d = el.querySelector('.details');
+        const open = d.classList.toggle('open');
+        if(open){ 
+          d.style.maxHeight = d.scrollHeight + 'px'; 
+          showToast('عرض تفاصيل الحساب'); 
+        }
+        else d.style.maxHeight = null;
+      });
+
+      el.querySelector('.buy-btn').addEventListener('click', ()=>{
+        openBookingModal(uid);
+      });
+
+      el.querySelector('.share-btn').addEventListener('click', ()=> shareAccount(uid));
+      el.querySelector('.report-btn').addEventListener('click', ()=> reportAccount(uid));
+
+      return el;
+    }
+
+    /* رندر كل الحسابات */
+    function renderAccounts(){
+      if(!accountsData || accountsData.length===0){ showEmpty(); return; }
+      status.innerHTML = ''; 
+      grid.innerHTML = '';
+      accountsData.forEach((acc,i)=>{
+        const card = createCard(acc,i);
+        grid.appendChild(card);
+      });
+    }
+
+    /* عناصر القائمة الجانبية */
+    openDrawerBtn.addEventListener('click', ()=>{ 
+      drawer.classList.add('open'); 
+      overlay.classList.add('show'); 
+      drawer.setAttribute('aria-hidden','false'); 
+    });
+    
+    closeDrawerBtn.addEventListener('click', ()=>{ 
+      drawer.classList.remove('open'); 
+      overlay.classList.remove('show'); 
+      drawer.setAttribute('aria-hidden','true'); 
+    });
+    
+    overlay.addEventListener('click', ()=>{ 
+      drawer.classList.remove('open'); 
+      overlay.classList.remove('show'); 
+      drawer.setAttribute('aria-hidden','true'); 
+    });
+
+    /* أحداث نموذج الحجز */
+    closeBooking.addEventListener('click', () => {
+      bookingModal.classList.remove('open');
+    });
+
+    // اختيار وسيلة الدفع
+    paymentOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        paymentOptions.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+        selectedPaymentMethod = option.getAttribute('data-payment');
+      });
+    });
+
+    submitBooking.addEventListener('click', submitBookingRequest);
+
+    /* تحميل تلقائي من JSON */
+    fetchAccounts();
+    setInterval(()=>fetchAccounts(), 60000); // تحديث كل دقيقة
+  </script>
+</body>
+</html>
